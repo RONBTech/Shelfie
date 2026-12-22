@@ -1,0 +1,18 @@
+# Run Shelfie at boot on Linux (systemd).
+#   sudo cp selfhost/shelfie.service.example /etc/systemd/system/shelfie.service
+#   edit User= and the two paths, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now shelfie
+[Unit]
+Description=Shelfie
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=CHANGE_ME
+WorkingDirectory=/home/CHANGE_ME/shelfie/selfhost
+ExecStart=/home/CHANGE_ME/shelfie/selfhost/run.sh
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

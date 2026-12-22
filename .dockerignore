@@ -1,0 +1,7 @@
+selfhost/venv
+selfhost/data
+selfhost/backups
+.git
+shelfie.env
+__pycache__
+*.pyc

@@ -1,0 +1,23 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (no AI packages needed for the tests)
+        run: pip install -r selfhost/requirements.txt numpy pytest
+      - name: Python tests
+        run: cd recognition && python -m pytest -q
+      - name: Server tests
+        run: cd selfhost && SHELFIE_AI=off python -m pytest -q tests
+      - name: Server imports and installer syntax
+        run: |
+          for f in selfhost/*.sh; do bash -n "$f"; done
+          cd selfhost && SHELFIE_AI=off SHELFIE_DATA=$(mktemp -d) python -c "import devserver.app"

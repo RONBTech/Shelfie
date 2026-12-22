@@ -1,0 +1,9 @@
+# HTTPS in front of Shelfie with Caddy (https://caddyserver.com) - automatic certificates.
+# Replace gear.example.com with a (sub)domain that points at this server, then:  caddy run --config Caddyfile
+gear.example.com {
+	encode gzip
+	request_body {
+		max_size 200MB
+	}
+	reverse_proxy 127.0.0.1:8000
+}

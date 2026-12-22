@@ -1,0 +1,20 @@
+# docker compose up -d --build
+# Edit the values below (or put them in a .env file next to this one).
+services:
+  shelfie:
+    build:
+      context: .
+      args:
+        WITH_AI: ${SHELFIE_AI:-off}      # "on" adds AI scan (bigger image, x86-64 Linux recommended)
+    restart: unless-stopped
+    ports:
+      - "${SHELFIE_PORT:-8000}:8000"
+    environment:
+      SHELFIE_NAME: ${SHELFIE_NAME:-Shelfie}
+      ADMIN_ID: ${ADMIN_ID:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD (min 8 characters) in .env or your shell}
+      SHELFIE_AI: ${SHELFIE_AI:-off}
+    volumes:
+      - shelfie-data:/data
+volumes:
+  shelfie-data:
